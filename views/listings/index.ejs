@@ -1,0 +1,34 @@
+<%  layout("/layouts/boilerplate.ejs") -%>
+<body>
+  <h3>All Listing</h3>
+  <!-- <form method="GET" action="/listings/new">
+    <button>Create New Listings</button>
+  </form> -->
+  <div class="row row-cols-lg-4 row-cols-md-2 row-cols-sm-1 ">
+<%for(let Listing of allListing){%>
+  <a href="/listing/<%=Listing._id%>" class="listing-link">
+ <div class="card  col listing-card ">
+  <img 
+  src="<%= Listing.image?.url %>" 
+  class="card-img-top"
+  alt="Listing_image"
+  style="height:200px; object-fit:cover;"
+/>
+<div class="card-img-overlay"></div>
+  <div class="card-body">
+    <p class="card-text">
+  <%= Listing.title %><br>
+
+  <% if (Listing.price != null) { %>
+    &#8377 <%= Listing.price.toLocaleString("en-IN") %>/night
+  <% } else { %>
+    Price not available
+  <% } %>
+</p> 
+  </div>
+</div>
+</a>
+  <%}%>
+  </div>
+ 
+</body>
