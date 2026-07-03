@@ -9,7 +9,7 @@ const validateListing = (req,res,next)=>{
   let {error} = listingSchema.validate(req.body);
  if(error){
   let errMsg = error.details.map((el)=> el.message).join(",");
-  throw new ExpressError(400, error)
+  throw new ExpressError(400, errMsg);
  }else{
   next();
  }
@@ -23,6 +23,11 @@ const allListing = await Listing.find({});
 res.render("./listings/index.ejs",{allListing});
 }));
 
+//new route
+router.get("/new",(req,res)=>{
+  res.render("./listings/new.ejs");
+})
+
 //show route
 router.get("/:id", wrapAsync(async (req,res)=>{
   let {id} = req.params;
@@ -30,10 +35,7 @@ router.get("/:id", wrapAsync(async (req,res)=>{
    res.render("./listings/show.ejs",{listing});
 }));
 
-//new route
-router.get("/new",(req,res)=>{
-  res.render("./listings/new.ejs");
-})
+
 
 //create route
 router.post("/",

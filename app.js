@@ -14,7 +14,7 @@ const { read } = require("fs");
 const reviews = require("./models/reviews.js");
 
 const listings = require("./routes/listing.js");
-
+const review = require("./routes/review.js");
 
 
 const MONGO_URL = "mongodb://127.0.0.1:27017/wanderlust";
@@ -42,56 +42,12 @@ app.get("/",(req,res)=>{
 
 
 
-const validateReviews = (req,res,next)=>{
-  let {error} = reviewSchema.validate(req.body);
- if(error){
-  let errMsg = error.details.map((el)=> el.message).join(",");
-  throw new ExpressError(400, error)
- }else{
-  next();
- }
-}
+
 
 app.use("/listings",listings);
 
+app.use("/listings/:id/reviews",review);
 
-//Review 
-// Post Review Route
-
-app.post("/listings/:id/reviews",validateReviews, wrapAsync( async(req,res)=>{
-    let listing = await Listing.findById(req.params.id);
-    let newReview = new Review(req.body.review);
-    listing.reviews.push(newReview);
-
-    await newReview.save();
-    await listing.save();
-   
-    res.redirect(`/listing/${listing._id}`);
-}));
-
-//Delete Review Route
-app.delete("/listings/:id/reviews/:reviewId/", wrapAsync(async(req,res)=>{
-let{id,reviewId} = req.params;
- await Listing.findByIdAndUpdate(id,{$pull:{reviews: reviewId}})
- await Review.findByIdAndDelete(reviewId);
-
- res.redirect(`/listing/${id}`)
- console.log("successfully deleted");
-}))
-
-
-// app.get("/testListing", async (req,res)=>{
-//   // let sampleListing = new Listing({
-//   //   title:"My New Villa",
-//   //   description : "villa by beach",
-//   //   price :2000,
-//   //   location: "nawada, Bihar",
-//   //   country: "India",
-//   // });
-//   // await sampleListing.save();
-//   // console.log("sample is saved");
-//   res.send("succesfull");
-// })
 
 app.use((req, res, next) => {
   next(new ExpressError(404, "page not found!"));
