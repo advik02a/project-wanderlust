@@ -27,12 +27,17 @@ module.exports.showListing = async (req,res)=>{
 };
 
 module.exports.createListing = async(req, res,next) => {
- if (!req.body.listing.image.url) {
-    req.body.listing.image.url =
-      "https://images.unsplash.com/photo-1505761671935-60b3a7427bad?w=800";
-  }
+  let url = req.file.path;
+  let filename = req.file.filename;
+
+//  if (!req.body.listing.image.url) {
+//     req.body.listing.image.url =
+//       "https://images.unsplash.com/photo-1505761671935-60b3a7427bad?w=800";
+//   }
+
   const newListing = new Listing(req.body.listing);
   newListing.owner = req.user._id;
+  newListing.image = {url,filename};
   await newListing.save();
   req.flash("success","New Listing Created");
 
@@ -46,14 +51,23 @@ module.exports.renderEditForm =async(req,res)=>{
       req.flash("error","listing you requested does not exist");
       res.redirect("/listings");
    }
-  res.render("./listings/edit.ejs",{listing});
+   let originalImageUrl = listing.image.url;
+    originalImageUrl= originalImageUrl.replace("/upload","/upload/w_250")
+  res.render("./listings/edit.ejs",{listing,originalImageUrl});
 };
 
 module.exports.updateListing =async (req, res) => {
   let { id } = req.params;
   // remove image from request body if present
   
-  await Listing.findByIdAndUpdate(id, { ...req.body.listing });
+  let listing = await Listing.findByIdAndUpdate(id, { ...req.body.listing });
+  if(typeof req.file !== "undefined"){
+  let url = req.file.path;
+  let filename = req.file.filename;
+  listing.image = {url,filename}; 
+  await listing.save();
+  }
+
   res.redirect(`/listings/${id}`);
 };
 
