@@ -114,3 +114,11 @@ text-decoration: none;
   padding-left: 0;
   padding-right: 0;
 }
+
+/* map styling */
+
+#map { 
+ 
+  height: 300px;
+  width: 100vh;
+   }

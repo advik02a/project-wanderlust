@@ -18,8 +18,8 @@ router
 .get(wrapAsync(listingController.index))
 .post(
   isLoggedIn ,
+  upload.single("listing[image]"),
    validateListing,
-    upload.single("listing[image]"),
    wrapAsync(listingController.createListing
    ));
 
