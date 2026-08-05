@@ -1,35 +1,152 @@
-<%  layout("/layouts/boilerplate.ejs") -%>
+<% layout("/layouts/boilerplate.ejs") -%>
 
-<body>
-  <h3>All Listing</h3>
-  <!-- <form method="GET" action="/listings/new">
-    <button>Create New Listings</button>
-  </form> -->
-  <div class="row row-cols-lg-4 row-cols-md-2 row-cols-sm-1 ">
-<%for(let Listing of allListing){%>
-  <a href="/listings/<%=Listing._id%>" class="listing-link">
- <div class="card  col listing-card ">
-  <img 
-  src="<%= Listing.image?.url %>" 
-  class="card-img-top"
-  alt="Listing_image"
-  style="height:200px; object-fit:cover;"
-/>
-<div class="card-img-overlay"></div>
-  <div class="card-body">
-    <p class="card-text">
-  <%= Listing.title %><br>
+<style>
+  #filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+  }
 
-  <% if (Listing.price != null) { %>
-    &#8377 <%= Listing.price.toLocaleString("en-IN") %>/night
-  <% } else { %>
-    Price not available
-  <% } %>
-</p> 
+  .filter {
+    text-align: center;
+    margin-top: 1rem;
+    margin-right: 2rem;
+    opacity: 0.7;
+    
+  }
+
+  .filter:hover {
+    opacity: 1;
+  }
+  .filter p {
+    font-size: 0.8rem;
+  }
+  .tax-info{
+    display: none;
+  }
+  .tax-toggle{
+    border: 1px solid black;
+    border-radius: 1rem;
+    height :3.15rem;
+    padding: 1rem;
+    margin-left: 2rem;
+    display: flex;
+    align-items: center;
+  }
+</style>
+
+<div id="filters">
+  <div class="filter">
+    <div><i class="fa-solid fa-fire"></i></div>
+    <p>Trending</p>
+  </div>
+
+  <div class="filter">
+    <div><i class="fa-solid fa-bed"></i></div>
+    <p>Bed</p>
+  </div>
+   <div class="filter">
+    <div><i class="fa-solid fa-mountain-city"></i></div>
+    <p>Iconic cities</p>
+  </div>
+
+  <div class="filter">
+    <div><i class="fa-solid fa-mountain"></i></div>
+    <p>Mountains</p>
+  </div>
+   <div class="filter">
+    <div><i class="fa-brands fa-fort-awesome"></i></div>
+    <p>Castels</p>
+  </div>
+
+  <div class="filter">
+    <div><i class="fa-solid fa-person-swimming"></i></div>
+    <p>Amazing pools</p>
+  </div>
+  <div class="filter">
+    <div><i class="fa-solid fa-campground"></i></div>
+    <p>Camping</p>
+  </div>
+   <div class="filter">
+    <div><i class="fa-solid fa-cow"></i></div>
+    <p>farm</p>
+  </div>
+
+  <div class="filter">
+    <div><i class="fa-solid fa-snowflake"></i></div>
+    <p> Artic</p>
+  </div>
+
+   <div class="filter">
+    <div><i class="fa-solid fa-igloo"></i></div>
+    <p>Domes</p>
+  </div>
+
+  <div class="filter">
+    <div><i class="fa-solid fa-ship"></i></div>
+    <p> Boats</p>
+  </div>
+
+  <div class="tax-toggle">
+    <div class="form-check-reverse form-switch">
+  <input class="form-check-input" type="checkbox" role="switch" id="switchCheckDefault">
+  <label class="form-check-label" for="switchCheckDefault">Display total after taxes</label>
+</div>
   </div>
 </div>
-</a>
-  <%}%>
-  </div>
- 
-</body>
+
+
+<div class="row row-cols-lg-3 row-cols-md-2 row-cols-sm-1 gx-5 mt-2">
+
+  <% for(let Listing of allListing){ %>
+
+    <div class="col">
+
+      <a href="/listings/<%= Listing._id %>" class="listing-link">
+
+        <div class="card listing-card">
+
+          <img
+            src="<%= Listing.image?.url %>"
+            class="card-img-top"
+            alt="Listing_image"
+            style="height:200px; object-fit:cover;"
+          />
+
+          <div class="card-img-overlay"></div>
+
+          <div class="card-body">
+            <p class="card-text">
+              <%= Listing.title %><br>
+
+              <% if (Listing.price != null) { %>
+                &#8377; <%= Listing.price.toLocaleString("en-IN") %>/night
+                <i class="tax-info"> &nbsp; +18% GST</i>
+              <% } else { %>
+                Price not available
+              <% } %>
+            </p>
+          </div>
+
+        </div>
+
+      </a>
+
+    </div>
+
+  <% } %>
+
+</div>
+<script>
+  let taxSwitch = document.getElementById("switchCheckDefault");
+  taxSwitch.addEventListener("click", ()=>{
+    let taxInfo = document.getElementsByClassName("tax-info");
+    for(info of taxInfo){
+      if(info.style.display != "inline"){
+        info.style.display = "inline";
+      } else {
+        info.style.display = "none";
+      } 
+    }
+  });
+</script>
