@@ -52,6 +52,23 @@ const listingSchema = new Schema({
       required: true
     },
       } ,
+    category: {
+    type: String,
+    enum: [
+        "Trending",
+        "Bed",
+        "Iconic Cities",
+        "Mountains",
+        "Castles",
+        "Amazing Pools",
+        "Camping",
+        "Farm",
+        "Arctic",
+        "Domes",
+        "Boats"
+    ],
+    required: true
+},
 });
 
 listingSchema.post("findOneAndDelete", async(listing)=>{

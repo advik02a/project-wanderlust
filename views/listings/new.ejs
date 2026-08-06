@@ -47,6 +47,36 @@
   <div class="invalid-feedback">Location should be valid!</div>
 </div>
 
+<div class="mb-3">
+    <label for="category" class="form-label">Category</label>
+
+    <select
+        name="listing[category]"
+        id="category"
+        class="form-select"
+        required>
+
+        <option value="" selected disabled>Select a Category</option>
+        <option value="Trending">Trending</option>
+        <option value="Bed">Bed</option>
+        <option value="Iconic Cities">Iconic Cities</option>
+        <option value="Mountains">Mountains</option>
+        <option value="Castles">Castles</option>
+        <option value="Amazing Pools">Amazing Pools</option>
+        <option value="Camping">Camping</option>
+        <option value="Farm">Farm</option>
+        <option value="Arctic">Arctic</option>
+        <option value="Domes">Domes</option>
+        <option value="Boats">Boats</option>
+
+    </select>
+
+    <div class="invalid-feedback">
+        Please select a category!
+    </div>
+</div>
+
+
 <br/>
   <button type="submit" class="btn btn-dark add-btn">Add</button>
   <br/><br/>

@@ -122,3 +122,18 @@ text-decoration: none;
   height: 300px;
   width: 100vh;
    }
+
+ /* styling for the category options */
+
+ .filter{
+    text-decoration: none;
+    color: black;
+}
+
+.filter:hover{
+    color: black;
+}
+
+.filter:visited{
+    color: black;
+}

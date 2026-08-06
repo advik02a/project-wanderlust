@@ -4,10 +4,24 @@ const mapToken = process.env.MAP_TOKEN;
 const geocodingClient = mbxGeocoding({ accessToken: mapToken });
 
 
-module.exports.index=async (req,res)=>{
-const allListing = await Listing.find({});
-res.render("./listings/index.ejs",{allListing});
+module.exports.index = async (req, res) => {
+
+    const { category } = req.query;
+
+    let allListing;
+
+    if (category) {
+        allListing = await Listing.find({ category: category });
+    } else {
+        allListing = await Listing.find({});
+    }
+
+    res.render("./listings/index.ejs", {
+        allListing,
+        selectedCategory: category
+    });
 };
+
 
 module.exports.renderNewForm = (req,res)=>{
   res.render("./listings/new.ejs");
